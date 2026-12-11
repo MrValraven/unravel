@@ -1,0 +1,185 @@
+{
+  "id": "social-nights",
+  "cards": [
+    {
+      "id": "social-nights-001",
+      "type": "question",
+      "level": 1,
+      "text": {
+        "en": "What types of content do you save on social media?",
+        "pt": "Que tipo de conteúdo guardas nas redes sociais?"
+      }
+    },
+    {
+      "id": "social-nights-002",
+      "type": "question",
+      "level": 1,
+      "text": {
+        "en": "What's filling up most of your weekends?",
+        "pt": "O que anda a ocupar a maior parte dos teus fins de semana?"
+      }
+    },
+    {
+      "id": "social-nights-003",
+      "type": "question",
+      "level": 1,
+      "text": {
+        "en": "What's the last thing you bought a ticket to? How was it?",
+        "pt": "Qual foi a última coisa para a qual compraste bilhete? Como foi?"
+      }
+    },
+    {
+      "id": "social-nights-004",
+      "type": "question",
+      "level": 1,
+      "text": {
+        "en": "When was the last time you were a beginner at something?",
+        "pt": "Quando foi a última vez que foste principiante em alguma coisa?"
+      }
+    },
+    {
+      "id": "social-nights-005",
+      "type": "question",
+      "level": 1,
+      "text": {
+        "en": "If you could, what would you do every single month?",
+        "pt": "Se pudesses, o que farias todos os meses?"
+      }
+    },
+    {
+      "id": "social-nights-006",
+      "type": "question",
+      "level": 1,
+      "text": {
+        "en": "What are the things you probably know too much about?",
+        "pt": "Sobre que assuntos provavelmente sabes demais?"
+      }
+    },
+    {
+      "id": "social-nights-007",
+      "type": "question",
+      "level": 1,
+      "text": {
+        "en": "What do you wish you knew more about?",
+        "pt": "Qual é o assunto que gostavas de saber mais?"
+      }
+    },
+    {
+      "id": "social-nights-008",
+      "type": "question",
+      "level": 2,
+      "text": {
+        "en": "How do you actually learn things?",
+        "pt": "Como é que aprendes realmente as coisas?"
+      }
+    },
+    {
+      "id": "social-nights-009",
+      "type": "question",
+      "level": 2,
+      "text": {
+        "en": "What's something you say you'll do in your next life?",
+        "pt": "O que dizes que vais fazer na tua próxima vida?"
+      }
+    },
+    {
+      "id": "social-nights-010",
+      "type": "question",
+      "level": 2,
+      "text": {
+        "en": "Do you consider yourself a lucky person? Why?",
+        "pt": "Consideras-te uma pessoa com sorte? Porquê?"
+      }
+    },
+    {
+      "id": "social-nights-011",
+      "type": "question",
+      "level": 2,
+      "text": {
+        "en": "What's the last thing you got jealous of?",
+        "pt": "Qual foi a última coisa que te deu inveja?"
+      }
+    },
+    {
+      "id": "social-nights-012",
+      "type": "question",
+      "level": 2,
+      "text": {
+        "en": "How would you describe this season of your life?",
+        "pt": "Como descreverias esta fase da tua vida?"
+      }
+    },
+    {
+      "id": "social-nights-013",
+      "type": "question",
+      "level": 2,
+      "text": {
+        "en": "What's something in your life you're most excited about right now?",
+        "pt": "O que é que, na tua vida, te entusiasma mais neste momento?"
+      }
+    },
+    {
+      "id": "social-nights-014",
+      "type": "question",
+      "level": 2,
+      "text": {
+        "en": "Who is your forehead kiss of the week?",
+        "pt": "Quem é o teu beijo na testa da semana?"
+      }
+    },
+    {
+      "id": "social-nights-015",
+      "type": "question",
+      "level": 3,
+      "text": {
+        "en": "What do you wish more people were open to?",
+        "pt": "Para o que gostavas que as pessoas fossem mais abertas?"
+      }
+    },
+    {
+      "id": "social-nights-016",
+      "type": "question",
+      "level": 3,
+      "text": {
+        "en": "Outside of people with money, what people would you describe as rich?",
+        "pt": "Sem contar com quem tem dinheiro, que pessoas descreverias como ricas?"
+      }
+    },
+    {
+      "id": "social-nights-017",
+      "type": "question",
+      "level": 3,
+      "text": {
+        "en": "Outside of their appearance, what traits in people do you describe as beautiful?",
+        "pt": "Fora a aparência, que traços nas pessoas descreves como bonitos?"
+      }
+    },
+    {
+      "id": "social-nights-018",
+      "type": "question",
+      "level": 3,
+      "text": {
+        "en": "If you could take one quality from someone in your life, whose would it be and what would it be?",
+        "pt": "Se pudesses ficar com uma qualidade de alguém da tua vida, de quem seria e qual seria?"
+      }
+    },
+    {
+      "id": "social-nights-019",
+      "type": "question",
+      "level": 3,
+      "text": {
+        "en": "What's something you wish everybody knew?",
+        "pt": "O que gostavas que toda a gente soubesse?"
+      }
+    },
+    {
+      "id": "social-nights-020",
+      "type": "question",
+      "level": 3,
+      "text": {
+        "en": "At this time in your life, what is something you wish you got to talk about more?",
+        "pt": "Nesta fase da tua vida, sobre o que gostavas de falar mais?"
+      }
+    }
+  ]
+}

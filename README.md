@@ -10,7 +10,7 @@ Unravel is a frontend-only app. It has no backend, no accounts and no server cal
 
 ## Features
 
-- **24 decks** in three groups: Make Friends and Socialize, Dating and Romance, and Adults (18+). Nine of them are seasonal.
+- **25 decks** in three groups: Make Friends and Socialize, Dating and Romance, and Adults (18+). Nine of them are seasonal.
 - **Three levels in every deck.** Cards rise from light to deep. Players can start at level 1, 2 or 3.
 - **Five card types.** Questions for one player, challenges (some with a countdown timer), cards for everyone, votes where everyone points at once, and the hot seat, where the group asks one player. Group Night is built around votes and hot seats, and Mingling at Bairro Alto and Unravel mix them in.
 - **Game setup.** Add player names and the app tracks whose turn it is, shuffle inside each level (levels stay in rising order), or turn on table mode to lay the card out for landscape.

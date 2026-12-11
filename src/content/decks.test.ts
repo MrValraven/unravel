@@ -353,12 +353,34 @@ describe("group-night deck", () => {
     expect(getBuiltinDeck("group-night")?.season).toBeUndefined();
   });
 
-  it("registers group-night between queer-vibes and pride", () => {
+  it("registers group-night after queer-vibes", () => {
     const ids = decks.map((deck) => deck.id);
     const start = ids.indexOf("queer-vibes");
+    expect(ids.slice(start, start + 2)).toEqual(["queer-vibes", "group-night"]);
+  });
+});
+
+describe("social-nights deck", () => {
+  it("registers social-nights as a new friends deck for catching up", () => {
+    expect(getBuiltinDeck("social-nights")).toMatchObject({
+      title: { en: "Social Nights" },
+      category: "friends",
+      tag: "new",
+      isAdult: false,
+      icon: "star",
+      accent: categoryAccents.friends,
+      audiences: ["friends", "group", "new-people"],
+      moods: ["light", "deep"],
+    });
+    expect(getBuiltinDeck("social-nights")?.season).toBeUndefined();
+  });
+
+  it("registers social-nights between group-night and pride", () => {
+    const ids = decks.map((deck) => deck.id);
+    const start = ids.indexOf("group-night");
     expect(ids.slice(start, start + 3)).toEqual([
-      "queer-vibes",
       "group-night",
+      "social-nights",
       "pride",
     ]);
   });

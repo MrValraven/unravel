@@ -21,6 +21,7 @@ import polyamorousPassionsPack from "./packs/polyamorous-passions.json";
 import sillyGoosePack from "./packs/silly-goose.json";
 import queerVibesPack from "./packs/queer-vibes.json";
 import groupNightPack from "./packs/group-night.json";
+import socialNightsPack from "./packs/social-nights.json";
 import pridePack from "./packs/pride.json";
 import santosPopularesPack from "./packs/santos-populares.json";
 import summerNightsPack from "./packs/summer-nights.json";
@@ -410,6 +411,28 @@ export const decks: BuiltinDeck[] = [
       moods: ["playful", "light"],
     },
     groupNightPack as DeckPackFile
+  ),
+  buildDeck(
+    {
+      id: "social-nights",
+      title: { en: "Social Nights", pt: "Noites de Convívio" },
+      description: {
+        en: "Questions for catching up with your people, from what fills your weekends to what you wish everybody knew.",
+        pt: "Perguntas para pôr a conversa em dia com a tua malta, do que ocupa os teus fins de semana ao que gostavas que toda a gente soubesse.",
+      },
+      tagline: {
+        en: "Questions for catching up with your people",
+        pt: "Perguntas para pôr a conversa em dia",
+      },
+      category: "friends",
+      tag: "new",
+      isAdult: false,
+      icon: "star",
+      accent: categoryAccents.friends,
+      audiences: ["friends", "group", "new-people"],
+      moods: ["light", "deep"],
+    },
+    socialNightsPack as DeckPackFile
   ),
   buildDeck(
     {

@@ -694,6 +694,35 @@ describe("group-night pack", () => {
   });
 });
 
+describe("social-nights pack", () => {
+  const cards = cardsOfDeck("social-nights");
+
+  it("numbers 20 Social Nights cards in level order with 7, 7 and 6 per level", () => {
+    expect(cards.map((card) => card.id)).toEqual(
+      Array.from(
+        { length: 20 },
+        (_, index) => `social-nights-${String(index + 1).padStart(3, "0")}`
+      )
+    );
+    expect(cards.map((card) => card.level)).toEqual([
+      ...Array<number>(7).fill(1),
+      ...Array<number>(7).fill(2),
+      ...Array<number>(6).fill(3),
+    ]);
+  });
+
+  it("makes every Social Nights card an untimed question that ends in a question mark", () => {
+    expect(cards.every((card) => card.type === "question")).toBe(true);
+    expect(cards.some((card) => card.timerSeconds !== undefined)).toBe(false);
+    expect(
+      idsWhere(
+        cards,
+        (card) => !card.text.en.endsWith("?") || !card.text.pt.endsWith("?")
+      )
+    ).toEqual([]);
+  });
+});
+
 describe("group play cards", () => {
   it("keeps names and placeholders out of hot-seat and vote text", () => {
     const placeholder = /\{|\}|\[|\]|_{2,}|\b(name|nome)\b/i;
