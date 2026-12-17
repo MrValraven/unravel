@@ -7,7 +7,8 @@
     "node": ">=20.11"
   },
   "scripts": {
-    "dev": "vite --host",
+    "dev": "vite",
+    "dev:lan": "vite --host",
     "dev:https": "HTTPS=1 vite --host",
     "build": "tsc --noEmit -p . && vite build",
     "postbuild": "tsx scripts/prerender-decks.ts",
@@ -54,10 +55,15 @@
     "tsx": "^4.23.15",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.72.2",
-    "vite": "^8.1.3",
+    "vite": "^8.4.4",
     "vite-plugin-pwa": "^2.0.0",
     "vitest": "^5.1.0",
     "workbox-precaching": "^7.4.1",
     "workbox-routing": "^7.4.1"
+  },
+  "overrides": {
+    "workbox-build": {
+      "glob": "^14.0.6"
+    }
   }
 }

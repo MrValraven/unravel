@@ -65,15 +65,16 @@ npm install
 npm run dev
 ```
 
-The dev server runs on plain http at `http://localhost:5173` and listens on all network interfaces (`--host`). Vite prints the local and network addresses when it starts.
+The dev server runs on plain http at `http://localhost:5173` and only listens on this computer.
 
-To test installing the app on a phone over your local network, run `npm run dev:https`. It serves a self-signed certificate through `@vitejs/plugin-basic-ssl`, and the browser warns about it once. Accept the warning to continue.
+To open the dev server from a phone on your local network, run `npm run dev:lan`. It listens on all network interfaces (`--host`), and Vite prints the network address when it starts. To test installing the app on a phone, run `npm run dev:https`, which also listens on your network. It serves a self-signed certificate through `@vitejs/plugin-basic-ssl`, and the browser warns about it once. Accept the warning to continue.
 
 ## Scripts
 
 | Script                   | What it does                                                              |
 | ------------------------ | ------------------------------------------------------------------------- |
-| `npm run dev`            | Starts the Vite dev server over plain http, reachable on your network     |
+| `npm run dev`            | Starts the Vite dev server over plain http on this computer only          |
+| `npm run dev:lan`        | Starts the dev server over plain http, reachable on your network          |
 | `npm run dev:https`      | Starts the dev server with a self-signed HTTPS certificate                |
 | `npm run build`          | Type-checks, then builds to `dist/` (the postbuild step runs right after) |
 | `npm run postbuild`      | Prerenders deck and site pages, JSON-LD, `sitemap.xml` and `404.html`     |
