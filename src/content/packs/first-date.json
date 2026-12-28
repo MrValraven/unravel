@@ -253,8 +253,8 @@
       "type": "question",
       "level": 2,
       "text": {
-        "en": "What's one thing I've said tonight that stuck with you?",
-        "pt": "O que é que eu disse esta noite que te ficou na cabeça?"
+        "en": "What's one thing I've said today that stuck with you?",
+        "pt": "O que é que eu disse hoje que te ficou na cabeça?"
       }
     },
     {
@@ -361,8 +361,8 @@
       "type": "question",
       "level": 2,
       "text": {
-        "en": "What's your favorite moment from tonight so far?",
-        "pt": "Qual foi o teu momento preferido desta noite até agora?"
+        "en": "What's your favorite moment from today so far?",
+        "pt": "Qual foi o teu momento preferido deste dia até agora?"
       }
     },
     {
