@@ -56,6 +56,23 @@ const removeItemAt = <Item>(items: Item[], itemIndex: number): Item[] => [
   ...items.slice(itemIndex + 1),
 ];
 
+const restartSession = (
+  session: PlaySession,
+  action: Extract<PlayAction, { type: "restart" }>
+): PlaySession => {
+  const { keptDeckVersion: _clearedDeckVersion, ...remainingSession } = session;
+  return {
+    ...remainingSession,
+    order: [...action.order],
+    position: 0,
+    hiddenCardIds: [],
+    turnIndex: 0,
+    firstStarterIndex: action.firstStarterIndex,
+    turnSeed: action.turnSeed,
+    skippedCardIds: [],
+  };
+};
+
 const assertUnreachable = (action: never): never => {
   throw new Error(`Unknown play action: ${JSON.stringify(action)}`);
 };
@@ -75,20 +92,47 @@ const removeCurrentCard = (session: PlaySession): PlaySession => {
   };
 };
 
-const skipCurrentCard = (session: PlaySession): PlaySession => {
+const findEndBeforeClosingCards = (
+  order: string[],
+  position: number,
+  closingCardIds: readonly string[]
+): number => {
+  let endIndex = order.length;
+  while (endIndex > position) {
+    const lastCardId = order[endIndex - 1];
+    if (lastCardId === undefined || !closingCardIds.includes(lastCardId)) break;
+    endIndex -= 1;
+  }
+  return endIndex;
+};
+
+const skipCurrentCard = (
+  session: PlaySession,
+  closingCardIds: readonly string[]
+): PlaySession => {
   const currentCardId = session.order[session.position];
   if (currentCardId === undefined) {
     return session;
   }
-  // A card skipped before, or the last card in the order, is hidden instead:
-  // moving the last card to the end would leave the same card on screen.
-  const isLastCard = session.position === session.order.length - 1;
-  if (isLastCard || session.skippedCardIds.includes(currentCardId)) {
+  const remainingOrder = removeItemAt(session.order, session.position);
+  const returnIndex = findEndBeforeClosingCards(
+    remainingOrder,
+    session.position,
+    closingCardIds
+  );
+  // A card skipped before, or the last card before the closing ones, is hidden
+  // instead: moving it to the end would leave the same card on screen.
+  const wouldStayOnScreen = returnIndex === session.position;
+  if (wouldStayOnScreen || session.skippedCardIds.includes(currentCardId)) {
     return removeCurrentCard(session);
   }
   return {
     ...session,
-    order: [...removeItemAt(session.order, session.position), currentCardId],
+    order: [
+      ...remainingOrder.slice(0, returnIndex),
+      currentCardId,
+      ...remainingOrder.slice(returnIndex),
+    ],
     skippedCardIds: [...session.skippedCardIds, currentCardId],
   };
 };
@@ -117,21 +161,12 @@ export function playReducer(
         turnIndex: Math.max(0, session.turnIndex - 1),
       };
     case "skip":
-      return skipCurrentCard(session);
+      return skipCurrentCard(session, action.closingCardIds ?? []);
     case "hide":
     case "pass":
       return removeCurrentCard(session);
     case "restart":
-      return {
-        ...session,
-        order: [...action.order],
-        position: 0,
-        hiddenCardIds: [],
-        turnIndex: 0,
-        firstStarterIndex: action.firstStarterIndex,
-        turnSeed: action.turnSeed,
-        skippedCardIds: [],
-      };
+      return restartSession(session, action);
     default:
       return assertUnreachable(action);
   }

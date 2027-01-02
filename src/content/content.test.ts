@@ -240,11 +240,31 @@ describe("deck cards", () => {
     expect(outOfRange.map((card) => card.id)).toEqual([]);
   });
 
-  it("keeps every pack in rising level order", () => {
+  it("keeps closing cards at the end of their pack", () => {
+    const misplaced = decks.flatMap((deck) =>
+      deck.cards.filter((card, index) => {
+        const nextCard = deck.cards[index + 1];
+        return card.isClosing && nextCard && !nextCard.isClosing;
+      })
+    );
+    expect(misplaced.map((card) => card.id)).toEqual([]);
+  });
+
+  it("ends First Date on the one word question, then the Warm song question", () => {
+    expect(
+      decks.find((deck) => deck.id === "first-date")?.cards.slice(-2)
+    ).toMatchObject([
+      { id: "first-date-047", level: 2, isClosing: true },
+      { id: "first-date-048", level: 1, isClosing: true },
+    ]);
+  });
+
+  it("keeps every pack in rising level order before its closing cards", () => {
     const outOfOrder = decks.flatMap((deck) =>
       deck.cards
         .filter(
-          (card, index) => card.level < (deck.cards[index - 1]?.level ?? 1)
+          (card, index) =>
+            !card.isClosing && card.level < (deck.cards[index - 1]?.level ?? 1)
         )
         .map((card) => card.id)
     );
@@ -772,7 +792,21 @@ describe("group play cards", () => {
 });
 
 describe("content safety", () => {
-  const retiredCardIds = ["bairro-alto-032", "bairro-alto-037"];
+  const retiredCardIds = [
+    "bairro-alto-032",
+    "bairro-alto-037",
+    "first-date-006",
+    "first-date-017",
+    "first-date-022",
+    "first-date-023",
+    "first-date-024",
+    "first-date-026",
+    "first-date-027",
+    "first-date-031",
+    "first-date-035",
+    "first-date-041",
+    "first-date-045",
+  ];
   const findCard = (id: string): Card | undefined =>
     allCards.find((card) => card.id === id);
 

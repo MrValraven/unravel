@@ -8,7 +8,7 @@
  *
  * Every file is validated first. When any row has a problem, the script prints each
  * problem with its file, line, card id and reason, and writes nothing.
- * Columns: id,type,level,timerSeconds,en,pt
+ * Columns: id,type,level,timerSeconds,isClosing,en,pt
  */
 import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { basename, join, resolve } from "node:path";
@@ -92,6 +92,17 @@ const convertFile = (
       lineNumbers.set(card.id, lineNumber);
     }
   }
+
+  cards.forEach((card, cardIndex) => {
+    const nextCard = cards[cardIndex + 1];
+    if (card.isClosing && nextCard && !nextCard.isClosing) {
+      report(
+        lineNumbers.get(card.id) ?? 1,
+        card.id,
+        `isClosing is only allowed on the last cards of the deck, but ${nextCard.id} comes after it`
+      );
+    }
+  });
 
   return {
     pack: { id: deckId, cards },

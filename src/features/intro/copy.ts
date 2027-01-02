@@ -36,8 +36,8 @@ const en = {
       body: "Cards rise through three levels, from warm to all in. Start at the level that suits the moment.",
     },
     skip: {
-      title: "Skip and Not tonight",
-      body: "Skip for now sends a card to the end of the deck. Not tonight sets it aside for the rest of the game.",
+      title: "Skip and Not today",
+      body: "Skip for now sends a card to the end of the deck. Not today sets it aside for the rest of the game.",
     },
     pass: {
       title: "Pass",

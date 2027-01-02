@@ -40,6 +40,7 @@ export interface SavedProgress {
    * games saved before it was kept have none; they read it as an empty list.
    */
   skippedCardIds?: string[];
+  keptDeckVersion?: string;
   options: PlayOptions;
   /** Epoch milliseconds. */
   startedAt: number;
@@ -108,6 +109,8 @@ const readSavedProgress = (raw: unknown): SavedProgress | null | undefined => {
     (candidate.turnSeed !== undefined &&
       !isNonNegativeInteger(candidate.turnSeed)) ||
     (storedSkippedIds !== undefined && !isStringList(storedSkippedIds)) ||
+    (candidate.keptDeckVersion !== undefined &&
+      typeof candidate.keptDeckVersion !== "string") ||
     typeof candidate.startedAt !== "number" ||
     typeof candidate.updatedAt !== "number"
   ) {

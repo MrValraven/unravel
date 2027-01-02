@@ -4,8 +4,17 @@ import { parseCardRow } from "./cardRow";
 const row = (
   type: string,
   timerSeconds = "",
-  id = "group-night-001"
-): string[] => [id, type, "1", timerSeconds, "English text", "Texto"];
+  id = "group-night-001",
+  isClosing = ""
+): string[] => [
+  id,
+  type,
+  "1",
+  timerSeconds,
+  isClosing,
+  "English text",
+  "Texto",
+];
 
 describe("parseCardRow", () => {
   it("accepts vote and hot-seat rows", () => {
@@ -41,6 +50,20 @@ describe("parseCardRow", () => {
     });
   });
 
+  it("reads the closing card column and refuses any value but true", () => {
+    const closingRow = row("question", "", "group-night-001", "true");
+    expect(parseCardRow(closingRow, "group-night", 2).card?.isClosing).toBe(
+      true
+    );
+    expect(
+      parseCardRow(row("question"), "group-night", 2).card
+    ).not.toHaveProperty("isClosing");
+    const wrongRow = row("question", "", "group-night-001", "yes");
+    expect(parseCardRow(wrongRow, "group-night", 2).problems).toEqual([
+      'line 2 (group-night-001): isClosing "yes" must be true or empty',
+    ]);
+  });
+
   it("names every type in an unknown-type problem", () => {
     expect(parseCardRow(row("poem"), "group-night", 3).problems).toEqual([
       'line 3 (group-night-001): type "poem" must be one of question, challenge, everyone, vote, hot-seat',
@@ -49,7 +72,7 @@ describe("parseCardRow", () => {
 
   it("reports every problem in a row and returns no card", () => {
     const result = parseCardRow(
-      ["first-date-1", "challenge", "4", "10", "", "Texto"],
+      ["first-date-1", "challenge", "4", "10", "", "", "Texto"],
       "group-night",
       7
     );
@@ -64,7 +87,7 @@ describe("parseCardRow", () => {
 
   it("refuses a row with the wrong number of columns", () => {
     expect(parseCardRow(["group-night-001", "vote"], "group-night", 5)).toEqual(
-      { problems: ["line 5 (group-night-001): expected 6 columns, found 2"] }
+      { problems: ["line 5 (group-night-001): expected 7 columns, found 2"] }
     );
   });
 });

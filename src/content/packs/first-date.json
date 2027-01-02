@@ -47,16 +47,6 @@
       }
     },
     {
-      "id": "first-date-006",
-      "type": "challenge",
-      "level": 1,
-      "text": {
-        "en": "Play a round of 'Two Truths and a Lie'. Guess which one is the lie!",
-        "pt": "Joguem uma ronda de 'Duas verdades e uma mentira'. Adivinhem qual é a mentira!"
-      },
-      "timerSeconds": 120
-    },
-    {
       "id": "first-date-009",
       "type": "challenge",
       "level": 1,
@@ -80,8 +70,8 @@
       "type": "question",
       "level": 1,
       "text": {
-        "en": "If you could teach me something that you’re really good at, what would you teach me?",
-        "pt": "Se me pudesses ensinar uma coisa que fazes muito bem, o que é que me ensinavas?"
+        "en": "If you could teach me something that you’re good at, what would you teach me?",
+        "pt": "Se me pudesses ensinar uma coisa que fazes bem, o que é que me ensinavas?"
       }
     },
     {
@@ -103,21 +93,30 @@
       }
     },
     {
+      "id": "first-date-008",
+      "type": "question",
+      "level": 1,
+      "text": {
+        "en": "What made you interested in going on a date with me?",
+        "pt": "O que é que te fez querer ter um encontro comigo?"
+      }
+    },
+    {
       "id": "first-date-016",
       "type": "challenge",
       "level": 1,
       "text": {
-        "en": "Invent a toast for tonight and raise your glasses to it",
-        "pt": "Inventem um brinde para esta noite e levantem os copos"
+        "en": "Invent a toast for this date and raise your glasses to it",
+        "pt": "Inventem um brinde para este encontro e levantem os copos"
       }
     },
     {
-      "id": "first-date-017",
-      "type": "question",
+      "id": "first-date-050",
+      "type": "challenge",
       "level": 1,
       "text": {
-        "en": "What's a niche topic you could talk about for hours?",
-        "pt": "Qual é o tema de nicho sobre o qual conseguias falar horas a fio?"
+        "en": "Do a game of thumb war!",
+        "pt": "Façam uma luta de polegares!"
       }
     },
     {
@@ -139,25 +138,6 @@
       }
     },
     {
-      "id": "first-date-023",
-      "type": "question",
-      "level": 1,
-      "text": {
-        "en": "If we were to have a debate right now, what topics would you absolutely crush me in?",
-        "pt": "Se fizéssemos um debate agora, em que temas é que me davas uma abada?"
-      }
-    },
-    {
-      "id": "first-date-035",
-      "type": "challenge",
-      "level": 1,
-      "text": {
-        "en": "Each draw a quick portrait of the other on a napkin, then swap",
-        "pt": "Desenhem um retrato rápido um do outro num guardanapo e depois troquem"
-      },
-      "timerSeconds": 60
-    },
-    {
       "id": "first-date-042",
       "type": "question",
       "level": 1,
@@ -175,15 +155,6 @@
         "pt": "Espreitem as redes sociais um do outro e escolham a foto do outro de que mais gostam"
       },
       "timerSeconds": 120
-    },
-    {
-      "id": "first-date-048",
-      "type": "question",
-      "level": 1,
-      "text": {
-        "en": "What song should I listen to on my way home?",
-        "pt": "Que música devo ouvir a caminho de casa?"
-      }
     },
     {
       "id": "first-date-004",
@@ -204,15 +175,6 @@
       }
     },
     {
-      "id": "first-date-008",
-      "type": "question",
-      "level": 2,
-      "text": {
-        "en": "What made you interested in going on a date with me?",
-        "pt": "O que é que te fez querer ter um encontro comigo?"
-      }
-    },
-    {
       "id": "first-date-010",
       "type": "question",
       "level": 2,
@@ -226,8 +188,8 @@
       "type": "question",
       "level": 2,
       "text": {
-        "en": "What's your type? What's something that the people you're generally attracted to have in common?",
-        "pt": "Qual é o teu tipo? O que é que as pessoas que te costumam atrair têm em comum?"
+        "en": "What's something that the people you're generally attracted to have in common?",
+        "pt": "O que é que as pessoas que te costumam atrair têm em comum?"
       }
     },
     {
@@ -249,33 +211,6 @@
       }
     },
     {
-      "id": "first-date-022",
-      "type": "question",
-      "level": 2,
-      "text": {
-        "en": "What is something you love that you rarely get the chance to talk about?",
-        "pt": "De que coisa adoras falar mas raramente tens oportunidade?"
-      }
-    },
-    {
-      "id": "first-date-024",
-      "type": "question",
-      "level": 2,
-      "text": {
-        "en": "What's one thing I've said today that stuck with you?",
-        "pt": "O que é que eu disse hoje que te ficou na cabeça?"
-      }
-    },
-    {
-      "id": "first-date-026",
-      "type": "question",
-      "level": 2,
-      "text": {
-        "en": "When you have a crush on someone, what's one of the first things you notice about them?",
-        "pt": "Quando tens uma paixoneta por alguém, qual é uma das primeiras coisas em que reparas?"
-      }
-    },
-    {
       "id": "first-date-029",
       "type": "question",
       "level": 2,
@@ -289,18 +224,19 @@
       "type": "question",
       "level": 2,
       "text": {
-        "en": "What's your favorite way of contributing to community?",
-        "pt": "Qual é a tua forma preferida de contribuir para a comunidade?"
+        "en": "How do you like to show up for the people you care about?",
+        "pt": "Como é que gostas de estar presente para as pessoas de quem gostas?"
       }
     },
     {
-      "id": "first-date-031",
+      "id": "first-date-051",
       "type": "challenge",
       "level": 2,
       "text": {
-        "en": "Give each other a warm fluffy hug.",
-        "pt": "Deem um abraço bem quentinho e fofinho um ao outro."
-      }
+        "en": "Invent a secret handshake that only the two of you know",
+        "pt": "Inventem um aperto de mão secreto que só vocês os dois conheçam"
+      },
+      "timerSeconds": 60
     },
     {
       "id": "first-date-032",
@@ -316,8 +252,8 @@
       "type": "question",
       "level": 2,
       "text": {
-        "en": "What about life makes you excited?",
-        "pt": "O que é que te entusiasma na vida?"
+        "en": "What turns an ordinary day into a good one for you?",
+        "pt": "O que é que transforma um dia normal num dia bom para ti?"
       }
     },
     {
@@ -357,48 +293,12 @@
       }
     },
     {
-      "id": "first-date-041",
-      "type": "question",
-      "level": 2,
-      "text": {
-        "en": "What is something new you've learned about yourself recently?",
-        "pt": "Que coisa nova descobriste sobre ti ultimamente?"
-      }
-    },
-    {
-      "id": "first-date-045",
-      "type": "question",
-      "level": 2,
-      "text": {
-        "en": "What's your favorite moment from today so far?",
-        "pt": "Qual foi o teu momento preferido deste dia até agora?"
-      }
-    },
-    {
-      "id": "first-date-047",
-      "type": "question",
-      "level": 2,
-      "text": {
-        "en": "How would you describe our date in one word?",
-        "pt": "Como descreverias o nosso encontro numa palavra?"
-      }
-    },
-    {
       "id": "first-date-025",
       "type": "question",
       "level": 3,
       "text": {
         "en": "How did your last relationship end and what did it teach you about yourself?",
         "pt": "Como é que acabou a tua última relação e o que é que te ensinou sobre ti?"
-      }
-    },
-    {
-      "id": "first-date-027",
-      "type": "question",
-      "level": 3,
-      "text": {
-        "en": "What's your idea of a perfect end to a first date?",
-        "pt": "Para ti, qual é o final perfeito para um primeiro encontro?"
       }
     },
     {
@@ -445,6 +345,26 @@
         "en": "What makes you who you are?",
         "pt": "O que é que faz de ti quem és?"
       }
+    },
+    {
+      "id": "first-date-047",
+      "type": "question",
+      "level": 2,
+      "text": {
+        "en": "How would you describe our date in one word?",
+        "pt": "Como descreverias o nosso encontro numa palavra?"
+      },
+      "isClosing": true
+    },
+    {
+      "id": "first-date-048",
+      "type": "question",
+      "level": 1,
+      "text": {
+        "en": "What song should I listen to on my way home?",
+        "pt": "Que música devo ouvir a caminho de casa?"
+      },
+      "isClosing": true
     }
   ]
 }

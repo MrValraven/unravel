@@ -1,4 +1,4 @@
-/** Turns one CSV row into a card, for csv-to-packs.ts. Columns: id,type,level,timerSeconds,en,pt */
+/** Turns one CSV row into a card, for csv-to-packs.ts. Columns: id,type,level,timerSeconds,isClosing,en,pt */
 import {
   MAX_TIMER_SECONDS,
   MIN_TIMER_SECONDS,
@@ -42,6 +42,7 @@ export const parseCardRow = (
     typeValue = "",
     levelValue = "",
     timerValue = "",
+    closingValue = "",
     english = "",
     portuguese = "",
   ] = fields.map((field) => field.trim());
@@ -79,6 +80,10 @@ export const parseCardRow = (
     }
   }
 
+  if (closingValue !== "" && closingValue !== "true") {
+    report(id, `isClosing "${closingValue}" must be true or empty`);
+  }
+
   if (english === "") {
     report(id, "the en text is empty");
   }
@@ -95,6 +100,9 @@ export const parseCardRow = (
   const card: Card = { id, type, level, text: { en: english, pt: portuguese } };
   if (timerSeconds !== undefined) {
     card.timerSeconds = timerSeconds;
+  }
+  if (closingValue === "true") {
+    card.isClosing = true;
   }
   return { card, problems };
 };

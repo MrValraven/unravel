@@ -6,7 +6,7 @@ const en = {
     title: "Decks",
     backLabel: "Home",
     settings: "Open settings",
-    intro: "Pick a deck for tonight. Tap one to see a few of its cards first.",
+    intro: "Pick a deck to play. Tap one to see a few of its cards first.",
   },
   finderEntry: {
     title: "Not sure which deck? Find one",
@@ -92,7 +92,7 @@ export const deckCopy = defineCopy<typeof en>({
       backLabel: "Início",
       settings: "Abrir definições",
       intro:
-        "Escolhe um baralho para esta noite. Toca num para veres algumas das cartas primeiro.",
+        "Escolhe um baralho para jogar. Toca num para veres algumas das cartas primeiro.",
     },
     finderEntry: {
       title: "Não sabes que baralho escolher? Encontra um",

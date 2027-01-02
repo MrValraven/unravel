@@ -8,7 +8,7 @@
  *     Converts a v1 draft (a plain list of English texts) into content-export/networking.csv,
  *     with every card as a level 1 question, ready to edit and bring in with csv-to-packs.
  *
- * Columns: id,type,level,timerSeconds,en,pt
+ * Columns: id,type,level,timerSeconds,isClosing,en,pt
  */
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { basename, join, resolve } from "node:path";
@@ -24,6 +24,7 @@ const cardToRow = (card: Card): string[] => [
   card.type,
   String(card.level),
   card.timerSeconds === undefined ? "" : String(card.timerSeconds),
+  card.isClosing ? "true" : "",
   card.text.en,
   card.text.pt,
 ];

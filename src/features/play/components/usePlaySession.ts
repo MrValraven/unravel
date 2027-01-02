@@ -16,6 +16,7 @@ import {
   sessionToProgress,
 } from "../engine/selectors";
 import type { PlaySession } from "../engine/types";
+import { getDeckVersion } from "../deckChange";
 import { toDeckEndSnapshot, type DeckEndState } from "../deckEnd";
 import { getCountedPlayMilliseconds } from "../playSession";
 
@@ -28,6 +29,7 @@ export interface PlaySessionControls {
   motion: CardMotion;
   perform: (action: StepAction) => void;
   restart: () => void;
+  keepSavedGame: () => void;
   /** Call when the player stars a card, so the end screen can count this game's favourites. */
   noteFavouriteAdded: (cardId: string) => void;
 }
@@ -56,6 +58,10 @@ export function usePlaySession(
   const favouritedCardIdsRef = useRef(new Set<string>());
   const cardsById = useMemo(
     () => new Map(deck.cards.map((card) => [card.id, card])),
+    [deck]
+  );
+  const closingCardIds = useMemo(
+    () => deck.cards.filter((card) => card.isClosing).map((card) => card.id),
     [deck]
   );
 
@@ -98,7 +104,10 @@ export function usePlaySession(
 
   const perform = (action: StepAction) => {
     const previousSession = sessionRef.current;
-    const nextSession = playReducer(previousSession, { type: action });
+    const nextSession = playReducer(
+      previousSession,
+      action === "skip" ? { type: action, closingCardIds } : { type: action }
+    );
     if (nextSession === previousSession) return;
     commit(nextSession, action === "previous" ? "backward" : "forward");
     if (action === "next") recordCardSeen();
@@ -140,6 +149,16 @@ export function usePlaySession(
     }
   };
 
+  const keepSavedGame = () => {
+    const keptSession: PlaySession = {
+      ...sessionRef.current,
+      keptDeckVersion: getDeckVersion(deck),
+    };
+    sessionRef.current = keptSession;
+    setSession(keptSession);
+    saveProgress(sessionToProgress(keptSession, Date.now()));
+  };
+
   const noteFavouriteAdded = (cardId: string) => {
     favouritedCardIdsRef.current.add(cardId);
   };
@@ -165,6 +184,7 @@ export function usePlaySession(
     motion,
     perform,
     restart,
+    keepSavedGame,
     noteFavouriteAdded,
   };
 }

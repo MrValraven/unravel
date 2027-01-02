@@ -89,8 +89,8 @@
       "type": "challenge",
       "level": 1,
       "text": {
-        "en": "Narrate tonight's dinner as the trailer for a Christmas film starring everyone at this table. Big voice, big music.",
-        "pt": "Narra o jantar desta noite como o trailer de um filme de Natal com toda a gente desta mesa no elenco. Voz grave e música épica."
+        "en": "Narrate this meal as the trailer for a Christmas film starring everyone at this table. Big voice, big music.",
+        "pt": "Narra esta refeição como o trailer de um filme de Natal com toda a gente desta mesa no elenco. Voz grave e música épica."
       },
       "timerSeconds": 45
     },
@@ -293,7 +293,7 @@
       "type": "question",
       "level": 3,
       "text": {
-        "en": "If your younger self could see this table tonight, what would surprise them most?",
+        "en": "If your younger self could see this table today, what would surprise them most?",
         "pt": "Se o teu eu mais novo pudesse ver esta mesa hoje, o que é que o surpreendia mais?"
       }
     },
@@ -320,8 +320,8 @@
       "type": "question",
       "level": 3,
       "text": {
-        "en": "Who would you raise a glass to tonight, and what would you want them to hear?",
-        "pt": "A quem fazias um brinde esta noite, e o que querias que essa pessoa ouvisse?"
+        "en": "Who would you raise a glass to today, and what would you want them to hear?",
+        "pt": "A quem fazias um brinde hoje, e o que querias que essa pessoa ouvisse?"
       }
     },
     {
@@ -329,8 +329,8 @@
       "type": "question",
       "level": 3,
       "text": {
-        "en": "Who's far away tonight that you'd love to call after this dinner, and what's the first thing you'd tell them about it?",
-        "pt": "Quem está longe esta noite a quem gostavas de ligar depois deste jantar? Qual é a primeira coisa que lhe contavas?"
+        "en": "Who's far away today that you'd love to call after this meal, and what's the first thing you'd tell them about it?",
+        "pt": "Quem está longe hoje a quem gostavas de ligar depois desta refeição? Qual é a primeira coisa que lhe contavas?"
       }
     },
     {

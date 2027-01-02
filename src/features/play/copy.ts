@@ -48,9 +48,9 @@ const en = {
   checkIn: {
     title: "Before you start",
     intro:
-      "Take a moment to agree on how tonight goes. Talk these through together.",
+      "Take a moment to agree on how you want to play. Talk these through together.",
     prompts: [
-      "What is off the table tonight?",
+      "What is off the table today?",
       "What are you curious to explore or talk about?",
       "How will you check in with each other while you play?",
     ],
@@ -115,7 +115,7 @@ const en = {
     finish: "Finish deck",
     previous: "Previous card",
     skip: "Skip for now",
-    hide: "Not tonight",
+    hide: "Not today",
     pass: "Pass",
     gestureHint: "Swipe the card, or tap its right side, to move on.",
     /** Shown instead of the gesture hint on devices with a mouse or trackpad. */
@@ -133,6 +133,12 @@ const en = {
     gameOptions: "Game options",
     gameOptionsNote: "Change players, level or mode",
     keepPlaying: "Keep playing",
+  },
+  deckChange: {
+    newCardsTitle: "{deck} has new cards",
+    newOrderTitle: "{deck} has a new order",
+    description:
+      "Restart the deck to play the latest version. You will go back to the first card, or you can keep playing your saved game.",
   },
   end: {
     documentTitle: "Deck finished",
@@ -206,9 +212,9 @@ export const playCopy = defineCopy<typeof en>({
     checkIn: {
       title: "Antes de começar",
       intro:
-        "Tirem um momento para combinar como vai ser esta noite. Conversem sobre isto juntos.",
+        "Tirem um momento para combinar como querem jogar. Conversem sobre isto juntos.",
       prompts: [
-        "O que fica de fora esta noite?",
+        "O que fica de fora hoje?",
         "O que têm curiosidade de explorar ou falar?",
         "Como vão confirmar um com o outro que está tudo bem enquanto jogam?",
       ],
@@ -288,6 +294,12 @@ export const playCopy = defineCopy<typeof en>({
       gameOptions: "Opções de jogo",
       gameOptionsNote: "Muda os jogadores, o nível ou o modo",
       keepPlaying: "Continuar a jogar",
+    },
+    deckChange: {
+      newCardsTitle: "{deck} tem cartas novas",
+      newOrderTitle: "{deck} tem uma nova ordem",
+      description:
+        "Recomeça o baralho para jogares a versão mais recente. Voltas à primeira carta, ou podes continuar o teu jogo guardado.",
     },
     end: {
       documentTitle: "Baralho terminado",

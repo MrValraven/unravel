@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { FiMoreHorizontal } from "react-icons/fi";
 import { PageHeader } from "../../../components/PageHeader";
+import { getBuiltinDeck } from "../../../content/decks";
 import type { Card, Deck } from "../../../content/types";
 import { useTintedThemeColor } from "../../../hooks/useThemeColor";
 import { useWakeLock } from "../../../hooks/useWakeLock";
@@ -12,6 +13,7 @@ import {
   markCoachMarkSeen,
 } from "../../../storage/coachMarks";
 import { playCopy } from "../copy";
+import { findDeckChange } from "../deckChange";
 import { playReducer } from "../engine/playReducer";
 import {
   getCurrentCardId,
@@ -27,6 +29,7 @@ import {
 } from "../revealedCards";
 import { CardFooterActions } from "./CardFooterActions";
 import { CardStage, type CardPreview } from "./CardStage";
+import { DeckChangeDialog } from "./DeckChangeDialog";
 import { PlayControls } from "./PlayControls";
 import { PlayMenu } from "./PlayMenu";
 import { PlayToolbar } from "./PlayToolbar";
@@ -95,6 +98,14 @@ export const PlayScreen = ({ deck, initialSession }: PlayScreenProps) => {
   });
   const share = useShareCard(deck);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [deckChange] = useState(() =>
+    getBuiltinDeck(deck.id) === undefined
+      ? undefined
+      : findDeckChange(deck, initialSession)
+  );
+  const [isDeckChangeOpen, setIsDeckChangeOpen] = useState(
+    deckChange !== undefined
+  );
   const nextButtonRef = useRef<HTMLButtonElement>(null);
   usePlayKeyboard({
     onNext: () => play.perform("next"),
@@ -240,6 +251,21 @@ export const PlayScreen = ({ deck, initialSession }: PlayScreenProps) => {
         onClose={() => setIsMenuOpen(false)}
         onRestart={play.restart}
       />
+      {deckChange !== undefined && (
+        <DeckChangeDialog
+          isOpen={isDeckChangeOpen}
+          deckTitle={localize(deck.title, locale)}
+          deckChange={deckChange}
+          onRestart={() => {
+            play.restart();
+            setIsDeckChangeOpen(false);
+          }}
+          onKeepPlaying={() => {
+            play.keepSavedGame();
+            setIsDeckChangeOpen(false);
+          }}
+        />
+      )}
       <StatusToast message={share.statusMessage ?? levelUp.message} />
     </main>
   );

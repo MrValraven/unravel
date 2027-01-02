@@ -42,9 +42,7 @@ test.describe("adult decks", () => {
     await expect(
       page.getByRole("heading", { name: "Before you start" })
     ).toBeVisible();
-    await expect(
-      page.getByText("What is off the table tonight?")
-    ).toBeVisible();
+    await expect(page.getByText("What is off the table today?")).toBeVisible();
     await page.getByRole("button", { name: "Start deck", exact: true }).click();
 
     await expect(page.getByText(/^Card 1 of \d+$/)).toBeVisible();

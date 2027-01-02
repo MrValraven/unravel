@@ -15,7 +15,7 @@ Unravel is a frontend-only app. It has no backend, no accounts and no server cal
 - **Five card types.** Questions for one player, challenges (some with a countdown timer), cards for everyone, votes where everyone points at once, and the hot seat, where the group asks one player. Group Night is built around votes and hot seats, and Mingling at Bairro Alto and Unravel mix them in.
 - **Game setup.** Add player names and the app tracks whose turn it is, shuffle inside each level (levels stay in rising order), or turn on table mode to lay the card out for landscape.
 - **Group play.** With three or more names, turn on random turns (never the same person twice in a row) or pass-the-phone, which covers a card meant for one player until they tap Reveal card. Vote cards run a "Point on 3" countdown. Both are off by default, so couples see no change.
-- **Skip, Not tonight and Pass.** Skip moves a card to the end of the deck, Not tonight removes it for the session, and 18+ decks offer Pass without asking why.
+- **Skip, Not today and Pass.** Skip moves a card to the end of the deck, Not today removes it for the session, and 18+ decks offer Pass without asking why.
 - **Resume where you stopped.** Your place in a game is saved on the device.
 - **Favourites.** Save the cards you love. With five or more, they become a deck of their own.
 - **Custom decks.** Write your own questions and challenges, then share the deck with a link. The editor asks before it drops unsaved edits and offers to restore a draft you left.
@@ -168,8 +168,11 @@ Card rules:
 - **`id`** is `<deck-id>-NNN` with three digits, for example `first-date-007`. Ids are unique and never reused, because favourites and saved games point at them.
 - **`type`** is `question`, `challenge`, `everyone`, `vote` or `hot-seat`. Vote and hot-seat text never names a player or holds a placeholder: the hot-seat player's name shows only in the turn line.
 - **`level`** is `1`, `2` or `3`. Curated order puts lower levels first.
+- **`isClosing`** is optional, only for the last cards in the pack. Cards set to `true` end every game of the deck in pack order, at any start level, shuffled or not, and keep their own level. In the Favourites deck they play in the order they were saved.
 - **`text`** needs both `en` and `pt`. Portuguese is European Portuguese (pt-PT).
 - **`timerSeconds`** is optional, only for `challenge` and `hot-seat` cards, in whole seconds from 30 to 120.
+
+Players with a saved game of a deck are asked once per version whether to restart when that deck gets new cards, or when the cards still ahead of them change order. Text edits never ask.
 
 ### 2. The registry entry
 
@@ -192,7 +195,7 @@ Import the pack in `src/content/decks.ts` and add a `buildDeck` call to the `dec
 
 ### 3. Content lint
 
-`src/content/content.test.ts` checks every pack against the contract: unique deck and card ids, a pack file for each registered deck, ids that match `<deck-id>-NNN`, English and Portuguese text on every card, levels from 1 to 3, known card types, timers only on challenge and hot-seat cards, no placeholders (`{`, `}`, `[`, `]`, `__`) and no word "name" or "nome" in vote and hot-seat text (it cannot tell a real first name, so that stays a review check), no draft decks in the registry and no em dashes in any text. Run `npm run test:run` after editing a pack.
+`src/content/content.test.ts` checks every pack against the contract: unique deck and card ids, a pack file for each registered deck, ids that match `<deck-id>-NNN`, English and Portuguese text on every card, levels from 1 to 3, known card types, timers only on challenge and hot-seat cards, closing cards only at the end of a pack, no placeholders (`{`, `}`, `[`, `]`, `__`) and no word "name" or "nome" in vote and hot-seat text (it cannot tell a real first name, so that stays a review check), no draft decks in the registry and no em dashes in any text. Run `npm run test:run` after editing a pack.
 
 ### 4. Link preview image
 
@@ -208,7 +211,7 @@ npm run content:export            # writes content-export/<deck-id>.csv for ever
 npm run content:import            # validates every file, then rewrites the packs
 ```
 
-The columns are `id,type,level,timerSeconds,en,pt`. The import checks every row first. If any row has a problem it prints the file, line, card id and reason, and writes nothing. To work on one deck, pass its file: `npx tsx scripts/csv-to-packs.ts content-export/first-date.csv`.
+The columns are `id,type,level,timerSeconds,isClosing,en,pt`. The import checks every row first. If any row has a problem it prints the file, line, card id and reason, and writes nothing. To work on one deck, pass its file: `npx tsx scripts/csv-to-packs.ts content-export/first-date.csv`.
 
 The `content-drafts/` folder holds eight unreleased packs. See [content-drafts/README.md](content-drafts/README.md) for how to bring one in.
 

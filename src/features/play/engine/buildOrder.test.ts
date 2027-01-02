@@ -84,6 +84,28 @@ describe("buildOrder", () => {
     expect(mixedCards.map((card) => card.id)).toEqual(before);
   });
 
+  it.each([
+    { isShuffled: false, startLevel: 1 },
+    { isShuffled: true, startLevel: 1 },
+    { isShuffled: false, startLevel: 3 },
+    { isShuffled: true, startLevel: 3 },
+  ] as const)(
+    "ends on the closing cards in deck order with shuffle $isShuffled from level $startLevel",
+    (options) => {
+      const closingCards = [
+        { ...makeCard("a-010", 2), isClosing: true },
+        { ...makeCard("a-011", 1), isClosing: true },
+      ];
+      const order = buildOrder(
+        [...closingCards, ...mixedCards],
+        makeOptions(options),
+        makeSeededRandom(7)
+      );
+      expect(order.slice(-2)).toEqual(["a-010", "a-011"]);
+      expect(order).toHaveLength(options.startLevel === 1 ? 11 : 5);
+    }
+  );
+
   it("returns an empty order for an empty deck", () => {
     expect(buildOrder([], makeOptions())).toEqual([]);
   });

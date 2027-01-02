@@ -42,7 +42,7 @@ export const faqItems: { question: LocalizedText; answer: LocalizedText }[] = [
       pt: "E se uma pergunta for demasiado pessoal?",
     },
     answer: {
-      en: "Skip it for now and it moves to the end of the deck, or choose Not tonight to set it aside for the rest of the game. On 18+ decks anyone can pass on any card without saying why.",
+      en: "Skip it for now and it moves to the end of the deck, or choose Not today to set it aside for the rest of the game. On 18+ decks anyone can pass on any card without saying why.",
       pt: "Salta-a por agora e ela vai para o fim do baralho, ou escolhe Hoje não para a pôr de lado até ao fim do jogo. Nos baralhos 18+ qualquer pessoa pode passar qualquer carta sem explicar porquê.",
     },
   },

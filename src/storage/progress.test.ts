@@ -216,6 +216,21 @@ describe("progress", () => {
     }
   });
 
+  it("keeps the deck version the player chose to keep playing", () => {
+    saveProgress(buildProgress({ keptDeckVersion: "first-date-001:1:open" }));
+    expect(loadProgress()?.keptDeckVersion).toBe("first-date-001:1:open");
+  });
+
+  it("returns null when the stored kept deck version is not a string", () => {
+    for (const keptDeckVersion of [7, null, ["first-date-001"]]) {
+      localStorage.setItem(
+        "unravel:v2:progress",
+        JSON.stringify({ ...buildProgress(), keptDeckVersion })
+      );
+      expect(loadProgress()).toBeNull();
+    }
+  });
+
   it("clears progress", () => {
     saveProgress(buildProgress());
     clearProgress();

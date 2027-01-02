@@ -131,6 +131,19 @@ describe("resolveDeck", () => {
     expect(favourites?.accent).toBe(categoryAccents.dating);
   });
 
+  it("keeps a closing card in its saved place in the favourites deck", () => {
+    const friendsCard = firstCardOf("unravel");
+    const favourites = resolveDeck(FAVOURITES_DECK_ID, {
+      favouriteIds: ["first-date-048", friendsCard.id],
+      customDecks: [],
+    });
+    expect(favourites?.cards.map((card) => card.id)).toEqual([
+      "first-date-048",
+      friendsCard.id,
+    ]);
+    expect(favourites?.cards.some((card) => card.isClosing)).toBe(false);
+  });
+
   it("marks the favourites deck adult when any card comes from an adult deck", () => {
     const adultCard = firstCardOf("flames-of-desire");
     const friendsCard = firstCardOf("unravel");

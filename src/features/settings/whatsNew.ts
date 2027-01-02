@@ -61,7 +61,7 @@ export const releases: Release[] = [
         pt: "Prepara o jogo com os nomes de quem joga e a vez de cada um, baralha as cartas ou usa o modo mesa para que os dois lados da mesa consigam ler.",
       },
       {
-        en: "Skip a card for now, set it aside with Not tonight, or Pass on any card in 18+ decks.",
+        en: "Skip a card for now, set it aside with Not today, or Pass on any card in 18+ decks.",
         pt: "Salta uma carta por agora, põe-na de lado com Hoje não, ou passa qualquer carta nos baralhos 18+.",
       },
       {

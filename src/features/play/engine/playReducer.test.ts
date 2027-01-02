@@ -1,9 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  createRestartAction,
-  createSession,
-  playReducer,
-} from "./playReducer";
+import { createRestartAction, createSession, playReducer } from "./playReducer";
 import { getCurrentCardId, isSessionFinished } from "./selectors";
 import {
   makeDeck,
@@ -174,6 +170,50 @@ describe("playReducer skip", () => {
     expect(getCurrentCardId(session)).toBe("a-001");
     session = playReducer(session, { type: "skip" });
     expect(session.hiddenCardIds).toEqual(["a-001"]);
+    expect(isSessionFinished(session)).toBe(true);
+  });
+
+  it("brings a skipped card back before the closing card", () => {
+    const session = playReducer(startThreeCardSession(), {
+      type: "skip",
+      closingCardIds: ["a-003"],
+    });
+    expect(session.order).toEqual(["a-002", "a-001", "a-003"]);
+    expect(session.skippedCardIds).toEqual(["a-001"]);
+  });
+
+  it("keeps two closing cards in order when an earlier card is skipped", () => {
+    const session = playReducer(
+      createSession(makeDeck(), makeOptions({ startLevel: 2 }), 1),
+      { type: "skip", closingCardIds: ["a-008", "a-009"] }
+    );
+    expect(session.order).toEqual([
+      "a-003",
+      "a-005",
+      "a-006",
+      "a-001",
+      "a-008",
+      "a-009",
+    ]);
+  });
+
+  it("hides a skipped card when only the closing card is left", () => {
+    let session = playReducer(startThreeCardSession(), { type: "next" });
+    session = playReducer(session, {
+      type: "skip",
+      closingCardIds: ["a-003"],
+    });
+    expect(session.hiddenCardIds).toEqual(["a-002"]);
+    expect(getCurrentCardId(session)).toBe("a-003");
+  });
+
+  it("ends the deck when the closing card is skipped", () => {
+    let session = playReducer(startThreeCardSession(), { type: "next" });
+    session = playReducer(session, { type: "next" });
+    session = playReducer(session, {
+      type: "skip",
+      closingCardIds: ["a-003"],
+    });
     expect(isSessionFinished(session)).toBe(true);
   });
 

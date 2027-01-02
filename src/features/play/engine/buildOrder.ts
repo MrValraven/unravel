@@ -26,26 +26,33 @@ const shuffleCards = (cards: Card[], random: () => number): Card[] => {
   return shuffledCards;
 };
 
+export const isPlayableFromLevel = (
+  card: Card,
+  startLevel: IntensityLevel
+): boolean => card.isClosing === true || card.level >= startLevel;
+
 /**
- * Cards with level >= startLevel. Curated: deck order. Shuffled: shuffle inside
- * each level, levels stay ascending so intensity still rises. `random` is
- * injectable for tests.
+ * Cards with level >= startLevel, then the closing cards whatever their level.
+ * Curated: deck order. Shuffled: shuffle inside each level, levels stay
+ * ascending so intensity still rises. `random` is injectable for tests.
  */
 export function buildOrder(
   cards: Card[],
   options: PlayOptions,
   random: () => number = Math.random
 ): string[] {
-  const playableCards = cards.filter(
-    (card) => card.level >= options.startLevel
+  const playableCards = cards.filter((card) =>
+    isPlayableFromLevel(card, options.startLevel)
   );
-  if (!options.isShuffled) {
-    return playableCards.map((card) => card.id);
-  }
-  return ascendingLevels.flatMap((level) =>
-    shuffleCards(
-      playableCards.filter((card) => card.level === level),
-      random
-    ).map((card) => card.id)
-  );
+  const closingCards = playableCards.filter((card) => card.isClosing);
+  const risingCards = playableCards.filter((card) => !card.isClosing);
+  const orderedCards = options.isShuffled
+    ? ascendingLevels.flatMap((level) =>
+        shuffleCards(
+          risingCards.filter((card) => card.level === level),
+          random
+        )
+      )
+    : risingCards;
+  return [...orderedCards, ...closingCards].map((card) => card.id);
 }

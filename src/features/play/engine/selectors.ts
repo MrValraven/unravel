@@ -129,6 +129,13 @@ function getAnswererTurn(session: PlaySession): AnswererTurn {
   return { kind: "rotation", asker, answerer };
 }
 
+const copyKeptDeckVersion = ({
+  keptDeckVersion,
+}: Pick<SavedProgress, "keptDeckVersion">): Pick<
+  SavedProgress,
+  "keptDeckVersion"
+> => (keptDeckVersion === undefined ? {} : { keptDeckVersion });
+
 export function sessionToProgress(
   session: PlaySession,
   now: number
@@ -142,6 +149,7 @@ export function sessionToProgress(
     firstStarterIndex: session.firstStarterIndex,
     turnSeed: session.turnSeed,
     skippedCardIds: [...session.skippedCardIds],
+    ...copyKeptDeckVersion(session),
     options: { ...session.options, players: [...session.options.players] },
     startedAt: session.startedAt,
     updatedAt: now,
@@ -167,5 +175,6 @@ export function progressToSession(progress: SavedProgress): PlaySession {
     skippedCardIds: (progress.skippedCardIds ?? []).filter((cardId) =>
       progress.order.includes(cardId)
     ),
+    ...copyKeptDeckVersion(progress),
   };
 }

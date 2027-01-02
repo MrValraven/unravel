@@ -61,6 +61,13 @@ test.describe("accessibility scans", () => {
     page,
   }) => {
     await page.goto("/play/unravel");
+    const deckChangeDialog = page.getByRole("dialog", {
+      name: "Unravel has new cards",
+    });
+    await deckChangeDialog
+      .getByRole("button", { name: "Keep playing" })
+      .click();
+    await expect(deckChangeDialog).toBeHidden();
     await expect(page.getByText(/^Card 1 of \d+$/)).toBeVisible();
     expect(await findBlockingViolations(page)).toEqual([]);
   });

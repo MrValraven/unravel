@@ -15,6 +15,7 @@ export interface Card {
   text: LocalizedText;
   /** Challenge and hot-seat cards only: optional countdown, whole seconds from 30 to 120 (see cardRules.ts). */
   timerSeconds?: number;
+  isClosing?: boolean;
 }
 
 export interface DeckPackFile {

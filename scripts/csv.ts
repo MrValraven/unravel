@@ -5,6 +5,7 @@ export const CSV_COLUMNS = [
   "type",
   "level",
   "timerSeconds",
+  "isClosing",
   "en",
   "pt",
 ] as const;

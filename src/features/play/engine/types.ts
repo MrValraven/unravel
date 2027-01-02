@@ -22,14 +22,15 @@ export interface PlaySession {
   startedAt: number;
   /** Card ids in `order` skipped once in this game: a second skip hides them. Saved with the game. */
   skippedCardIds: string[];
+  keptDeckVersion?: string;
 }
 
 export type PlayAction =
   | { type: "next" }
   | { type: "previous" }
-  /** Moves the current card to the end of the order. A card skipped before is hidden instead. */
-  | { type: "skip" }
-  /** "Not tonight": removes the current card from the order for this session. */
+  /** Moves the current card to the end of the order, before any closing cards. A card skipped before is hidden instead. */
+  | { type: "skip"; closingCardIds?: readonly string[] }
+  /** "Not today": removes the current card from the order for this session. */
   | { type: "hide" }
   /** 18+ Pass: same effect as hide. */
   | { type: "pass" }

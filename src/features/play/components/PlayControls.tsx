@@ -21,7 +21,7 @@ interface PlayControlsProps {
   onAction: (action: StepAction) => void;
 }
 
-/** Previous and Next, then the quiet ways out of a card: skip, Not tonight, and Pass on adult decks. */
+/** Previous and Next, then the quiet ways out of a card: skip, Not today, and Pass on adult decks. */
 export const PlayControls = ({
   isFirstCard,
   isLastCard,

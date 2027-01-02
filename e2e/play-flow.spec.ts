@@ -229,6 +229,13 @@ test.describe("playing a deck", () => {
       },
     });
     await page.goto("/play/unravel");
+    const deckChangeDialog = page.getByRole("dialog", {
+      name: "Unravel has new cards",
+    });
+    await deckChangeDialog
+      .getByRole("button", { name: "Keep playing" })
+      .click();
+    await expect(deckChangeDialog).toBeHidden();
     await expect(page.getByText(/^Card 2 of 2$/)).toBeVisible();
     await page.getByRole("button", { name: "Finish deck" }).click();
 

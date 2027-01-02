@@ -11,7 +11,8 @@ import {
   type SavedProgress,
 } from "../../storage/progress";
 import { recordDeckStart } from "../../storage/stats";
-import { buildOrder } from "./engine/buildOrder";
+import { getDeckVersion } from "./deckChange";
+import { buildOrder, isPlayableFromLevel } from "./engine/buildOrder";
 import { createSession } from "./engine/playReducer";
 import {
   getCurrentCardId,
@@ -52,7 +53,8 @@ export const canFavouriteCard = (cardId: string): boolean =>
 export const countCardsFromLevel = (
   deck: Deck,
   startLevel: IntensityLevel
-): number => deck.cards.filter((card) => card.level >= startLevel).length;
+): number =>
+  deck.cards.filter((card) => isPlayableFromLevel(card, startLevel)).length;
 
 /** Random turns and pass-the-phone need a group: with fewer names they are off. */
 const GROUP_PLAYERS_MINIMUM = 3;
@@ -137,7 +139,9 @@ export const getLowestContinueLevel = (
   const { startLevel } = session.options;
   const currentCardId = getCurrentCardId(session);
   const currentCard = deck.cards.find((card) => card.id === currentCardId);
-  return currentCard !== undefined && currentCard.level < startLevel
+  return currentCard !== undefined &&
+    !currentCard.isClosing &&
+    currentCard.level < startLevel
     ? currentCard.level
     : startLevel;
 };
@@ -188,6 +192,7 @@ export const applyOptionsToSession = (
   const orderIds = new Set(order);
   return {
     ...base,
+    keptDeckVersion: getDeckVersion(deck),
     order,
     skippedCardIds: base.skippedCardIds.filter((cardId) =>
       orderIds.has(cardId)

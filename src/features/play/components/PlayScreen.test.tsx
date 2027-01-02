@@ -89,7 +89,7 @@ describe("PlayScreen controls", () => {
     expect(loadProgress()?.position).toBe(1);
   });
 
-  it("skip moves the card to the end and Not tonight removes it", async () => {
+  it("skip moves the card to the end and Not today removes it", async () => {
     const user = renderPlayScreen();
     await user.click(screen.getByRole("button", { name: "Skip for now" }));
     expect(screen.getByText("Card 1 of 3")).toBeInTheDocument();
@@ -99,7 +99,7 @@ describe("PlayScreen controls", () => {
       "first-date-001",
     ]);
 
-    await user.click(screen.getByRole("button", { name: "Not tonight" }));
+    await user.click(screen.getByRole("button", { name: "Not today" }));
     expect(screen.getByText("Card 1 of 2")).toBeInTheDocument();
   });
 
@@ -542,7 +542,11 @@ describe("PlayScreen pass-the-phone", () => {
   it("reveals a covered card on a tap anywhere on it and never skips it", () => {
     renderPassThePhone();
     // A tap on the right third would turn an open card; a covered one opens instead.
-    fireEvent.pointerDown(cardRegion(), { ...touch, clientX: 300, clientY: 200 });
+    fireEvent.pointerDown(cardRegion(), {
+      ...touch,
+      clientX: 300,
+      clientY: 200,
+    });
     fireEvent.pointerUp(cardRegion(), { ...touch, clientX: 300, clientY: 200 });
     expect(screen.getByText("Card 1 of 3")).toBeInTheDocument();
     expect(
@@ -552,13 +556,21 @@ describe("PlayScreen pass-the-phone", () => {
     expect(cardRegion()).toHaveFocus();
 
     // Open now, the same tap turns the card as usual and the next one comes covered.
-    fireEvent.pointerDown(cardRegion(), { ...touch, clientX: 300, clientY: 200 });
+    fireEvent.pointerDown(cardRegion(), {
+      ...touch,
+      clientX: 300,
+      clientY: 200,
+    });
     fireEvent.pointerUp(cardRegion(), { ...touch, clientX: 300, clientY: 200 });
     expect(screen.getByText("Card 2 of 3")).toBeInTheDocument();
     expect(screen.getByText("Pass the phone to Rui")).toBeInTheDocument();
 
     // A tap on the left of a covered card reveals it too.
-    fireEvent.pointerDown(cardRegion(), { ...touch, clientX: -50, clientY: 200 });
+    fireEvent.pointerDown(cardRegion(), {
+      ...touch,
+      clientX: -50,
+      clientY: 200,
+    });
     fireEvent.pointerUp(cardRegion(), { ...touch, clientX: -50, clientY: 200 });
     expect(screen.getByText("Card 2 of 3")).toBeInTheDocument();
     expect(

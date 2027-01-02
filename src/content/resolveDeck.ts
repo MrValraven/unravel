@@ -38,6 +38,9 @@ export function findCardById(cardId: string): CardWithDeck | undefined {
   return getCardIndex().get(cardId);
 }
 
+const withoutClosingRole = (card: Card): Card =>
+  card.isClosing ? { ...card, isClosing: false } : card;
+
 /**
  * Every favourited builtin card, in the order favourited. Ids that no longer
  * match a card are skipped. Returns undefined when no card is left to play.
@@ -64,7 +67,7 @@ const buildFavouritesDeck = (favouriteIds: string[]): Deck | undefined => {
     accent: categoryAccents.dating,
     audiences: [],
     moods: [],
-    cards: favourites.map((entry) => entry.card),
+    cards: favourites.map((entry) => withoutClosingRole(entry.card)),
   };
 };
 

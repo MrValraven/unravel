@@ -293,7 +293,7 @@ describe("applyOptionsToSession", () => {
   });
 
   it("keeps hidden cards out when it rebuilds the cards to come", () => {
-    // a-002 is hidden ("Not tonight"); a-003 is now the current card.
+    // a-002 is hidden ("Not today"); a-003 is now the current card.
     const session = playSteps(["next", "hide"]);
     expect(session.hiddenCardIds).toEqual(["a-002"]);
     const applied = applyOptionsToSession(
@@ -306,6 +306,32 @@ describe("applyOptionsToSession", () => {
     expect(applied.hiddenCardIds).toEqual(["a-002"]);
     expect(applied.order).toHaveLength(8);
     expect(applied.order[applied.position]).toBe("a-003");
+  });
+
+  it("keeps the closing card last when options change, and deals nothing after it", () => {
+    const closingDeck = makeDeck([
+      ...deck.cards,
+      { ...makeCard("a-010", 1), isClosing: true },
+    ]);
+    const session = playSteps(["next"], makeOptions(), closingDeck);
+    const raised = applyOptionsToSession(
+      closingDeck,
+      session,
+      makeOptions({ startLevel: 3, isShuffled: true }),
+      makeSeededRandom(3)
+    );
+    expect(raised.order.at(-1)).toBe("a-010");
+    const onClosingCard = {
+      ...raised,
+      position: raised.order.length - 1,
+    };
+    const lowered = applyOptionsToSession(
+      closingDeck,
+      onClosingCard,
+      makeOptions({ startLevel: 1 })
+    );
+    expect(lowered.order).toEqual(raised.order);
+    expect(lowered.options.startLevel).toBe(3);
   });
 
   it("keeps the current card and finishes after it when the new start level leaves no cards to come", () => {
